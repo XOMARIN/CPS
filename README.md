@@ -17,7 +17,7 @@ This guide assumes you are using **XAMPP** or **WAMPP** for your local developme
 3. Name the database **`CPS`** and click **Create**.
 4. Select the `CPS` database from the sidebar.
 5. Click the **Import** tab.
-6. Choose the file `database/parking.sql` from the project folder.
+6. Choose the file `database/cps.sql` from the project folder.
 7. Click **Go** to import the tables.
 
 ## 4. Configuration
