@@ -1,0 +1,39 @@
+# Git Ignore File for Car Parking System
+
+# Environment files with sensitive data
+.env
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+*.cache
+
+# Backup files
+*.bak
+*.swp
+*~
+
+# Database dumps
+*.sql
+*.sqlite
+
+# Uploaded files (if any)
+uploads/*
+!uploads/.gitkeep
+
+# Composer dependencies (if using)
+vendor/
+
+# Node modules (if using)
+node_modules/
+
+# OS generated files
+Thumbs.db
+.DS_Store

@@ -34,20 +34,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['car']) && isset($_POST
         // Send OTP email using PHPMailer
         $mail = new PHPMailer(true);
         try {
-            $mail->isSMTP();
-            $mail->Host = 'smtp.gmail.com';
-            $mail->SMTPAuth = true;
-            $mail->Username = 'anshuman.meriya11@gmail.com';
-            $mail->Password = 'zknnobmdhgwtkzjo';
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = 587;
+            // Load environment variables for SMTP
+            require_once __DIR__ . '/env.php';
 
-            $mail->setFrom('anshuman.meriya11@gmail.com', 'Car Parking System');
+            $mail->isSMTP();
+            $mail->Host = env('SMTP_HOST', 'smtp.gmail.com');
+            $mail->SMTPAuth = true;
+            $mail->Username = env('SMTP_USERNAME');
+            $mail->Password = env('SMTP_PASSWORD');
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = env('SMTP_PORT', 587);
+
+            $mail->setFrom(env('SMTP_FROM_EMAIL'), env('SMTP_FROM_NAME', 'Car Parking System'));
             $mail->addAddress($email);
 
             $mail->isHTML(true);
             $mail->Subject = 'Car Parking System - OTPs for Parking';
-            $mail->Body    = "
+            $mail->Body = "
                 <h3>Car Parking Booking Confirmed</h3>
                 <p>Dear User,</p>
                 <p>Your car has been successfully booked for <b>Parking Lot - $lot</b>.</p>
@@ -59,13 +62,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['car']) && isset($_POST
             $mail->send();
             header("Location: verify.php");
             exit;
-        } catch (Exception $e) {
+        }
+        catch (Exception $e) {
             echo "<script>alert('Booking saved but mail could not be sent. Error: {$mail->ErrorInfo}');</script>";
         }
-    } else {
+    }
+    else {
         echo "<script>alert('Database Error: " . $stmt->error . "');</script>";
     }
-} else {
+}
+else {
     // Redirect back to book.php if accessed directly without POST data
     header("Location: book.php");
     exit;
