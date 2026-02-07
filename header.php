@@ -20,7 +20,7 @@
             <ul class="apple-nav-list">
                 <li class="apple-nav-logo">
                     <a href="index.php" style="display: flex; align-items: center; gap: 8px;">
-                        <img src="img/logo.png" alt="CPS Logo" style="height: 20px; width: auto;">
+                        <img src="img/favicon.png" alt="CPS Logo" style="height: 20px; width: auto;">
                         CPS
                     </a>
                 </li>
