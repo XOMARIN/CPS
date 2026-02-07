@@ -1,0 +1,442 @@
+/* Reset and Base Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-text-color: #1d1d1f;
+    --secondary-text-color: #6e6e73;
+    --background-color: #f5f5f7;
+    /* Slightly off-white like Apple's background */
+    --section-background-color: #ffffff;
+    --nav-background: rgba(255, 255, 255, 0.7);
+    --nav-text-color: #1d1d1f;
+    --link-color: #0071e3;
+    --border-color: #d2d2d7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-text-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Main Container for content */
+.main-container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 22px;
+    background-color: var(--background-color);
+    /* Explicitly set background */
+}
+
+/* Apple-style Navigation */
+.apple-nav {
+    background: var(--nav-background);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-size: 14px;
+    /* Increased from 12px */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.apple-nav-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 22px;
+    height: 44px;
+}
+
+.apple-nav-list li {
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.apple-nav-list li:hover {
+    opacity: 1;
+}
+
+.apple-nav-list a {
+    color: var(--nav-text-color);
+    text-decoration: none;
+    display: block;
+    padding: 0 8px;
+    font-weight: 500;
+}
+
+/* Using a simple text logo for now */
+.apple-nav-logo a {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--nav-text-color);
+    text-decoration: none;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--link-color);
+    color: var(--link-color);
+    background-color: transparent;
+    margin: 5px;
+}
+
+.button-primary {
+    background-color: var(--link-color);
+    color: #fff;
+}
+
+.button:hover {
+    background-color: var(--link-color);
+    color: #fff;
+    text-decoration: none;
+}
+
+.button-primary:hover {
+    background-color: #0077ed;
+    /* A slightly lighter blue for hover */
+    border-color: #0077ed;
+}
+
+
+/* Hero Section */
+.hero-section {
+    height: 60vh;
+    min-height: 400px;
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, #d8d8d8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--primary-text-color);
+    /* Changed to dark text for light background */
+    margin: -40px -22px 0 -22px;
+    /* Counteract the padding of main-container */
+}
+
+.hero-content {
+    max-width: 600px;
+    padding: 0 20px;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--primary-text-color);
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    margin-top: 10px;
+    color: var(--secondary-text-color);
+}
+
+.hero-cta {
+    margin-top: 30px;
+}
+
+/* Features Section */
+.features-section {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    padding: 60px 22px;
+    background-color: var(--section-background-color);
+    margin: 0 -22px;
+    /* Counteract the padding of main-container */
+}
+
+.feature {
+    max-width: 300px;
+}
+
+.feature h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: var(--secondary-text-color);
+}
+
+/* Footer Styles */
+.apple-footer {
+    background-color: #f5f5f7;
+    padding: 30px 0;
+    font-size: 12px;
+    color: var(--secondary-text-color);
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+.apple-footer .footer-content {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+.apple-footer .footer-links {
+    margin-top: 8px;
+}
+
+.apple-footer .footer-links a {
+    color: var(--secondary-text-color);
+    padding: 0 10px;
+    border-right: 1px solid var(--secondary-text-color);
+    transition: color 0.3s ease;
+}
+
+.apple-footer .footer-links a:hover {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.apple-footer .footer-links a:last-child {
+    border-right: none;
+}
+
+/* Form Styles */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.form-wrapper {
+    background: var(--section-background-color);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.form-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    color: var(--secondary-text-color);
+    margin-bottom: 24px;
+}
+
+.modern-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.modern-form label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--secondary-text-color);
+}
+
+.modern-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f9f9f9;
+}
+
+.modern-form input:focus {
+    outline: none;
+    border-color: var(--link-color);
+    box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.2);
+}
+
+.modern-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f9f9f9;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236e6e73' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+}
+
+.form-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.form-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--secondary-text-color);
+}
+
+.error-banner {
+    background-color: #ffebe6;
+    color: #c52800;
+    border: 1px solid #ffc2b3;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.success-banner {
+    background-color: #f6ffed;
+    color: #389e0d;
+    border: 1px solid #b7eb8f;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.dashboard-subtitle {
+    font-size: 18px;
+    color: var(--secondary-text-color);
+    margin-top: 8px;
+}
+
+/* Parking Lot Grid */
+.parking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.parking-card {
+    background-color: var(--section-background-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.parking-card .card-content {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.parking-card .lot-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.parking-card .lot-status {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.parking-card .card-action {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--link-color);
+}
+
+/* Card Status Styles */
+.parking-card.status-free .lot-status {
+    background-color: #e6f7f0;
+    color: #00875a;
+}
+
+.parking-card.status-free .card-action {
+    display: block;
+}
+
+.parking-card.status-free:hover {
+    border-color: #00875a;
+}
+
+.parking-card.status-leaving .lot-status {
+    background-color: #fff4e6;
+    color: #ff8c00;
+}
+
+.parking-card.status-leaving .card-action {
+    color: var(--secondary-text-color);
+    pointer-events: none;
+}
+
+.parking-card.status-booked .lot-status {
+    background-color: #f2f2f2;
+    color: #888;
+}
+
+.parking-card.status-booked .card-action {
+    color: var(--secondary-text-color);
+    pointer-events: none;
+}
